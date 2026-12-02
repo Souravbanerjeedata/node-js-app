@@ -17,3 +17,5 @@ class User {
     return db.collection("users").findOne({ _id: new ObjectId(userId) });
   }
 }
+
+module.exports = User;
