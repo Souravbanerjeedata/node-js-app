@@ -7,7 +7,7 @@ class User {
   constructor(name, email, cart, id) {
     this.name = name;
     this.email = email;
-    this.cart = cart;
+    this.cart = cart ?? { items: [] };
     this._id = id;
   }
   save() {
@@ -15,11 +15,24 @@ class User {
     return db.collection("users").insertOne(this);
   }
   addToCart(product) {
-    // const cartProduct = this.cart.items.findIndex((cp) => {
-    //   return cp._id === product._id;
-    // });
+    const cartItems = this.cart?.items ?? [];
+    const cartProductIndex = cartItems.findIndex((cp) => {
+      return cp.productId.toString() === product._id.toString();
+    });
+    let newQuantity = 1;
+    const updatedCartItems = [...cartItems];
+
+    if (cartProductIndex >= 0) {
+      newQuantity = cartItems[cartProductIndex].quantity + 1;
+      updatedCartItems[cartProductIndex].quantity = newQuantity;
+    } else {
+      updatedCartItems.push({
+        productId: new ObjectId(product._id),
+        quantity: newQuantity,
+      });
+    }
     const updatedCart = {
-      items: [{ productId: new ObjectId(product._id), quantity: 1 }],
+      items: updatedCartItems,
     };
     const db = getDb();
     return db
