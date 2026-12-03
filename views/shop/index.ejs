@@ -1,35 +1,60 @@
 <%- include('../includes/head.ejs') %>
-    <link rel="stylesheet" href="/css/product.css">
+<link rel="stylesheet" href="/css/product.css">
 </head>
-
 <body>
     <%- include('../includes/navigation.ejs') %>
-
     <main>
-        <% if (prods.length > 0) { %>
-            <div class="grid">
-                <% for (let product of prods) { %>
-                    <article class="card product-item">
-                        <header class="card__header">
-                            <h1 class="product__title"><%= product.title %></h1>
-                        </header>
-                        <div class="card__image">
-                            <img src="<%= product.imageUrl %>"
-                                alt="<%= product.title %>">
-                        </div>
-                        <div class="card__content">
-                            <h2 class="product__price">$<%= product.price %></h2>
-                            <p class="product__description"><%= product.description %></p>
-                        </div>
-                        <div class="card__actions">
-                                <a href="/products/<%= product._id %>" class="btn">Details</a>
-                            <%- include('../includes/add-to-cart.ejs', {product: product}) %>
-                        </div>
-                    </article>
-                <% } %>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__content">
+                <p class="eyebrow">An independent bookshop</p>
+                <h1 class="hero__title" id="hero-title">Make room for<br><em>one more</em> book.</h1>
+                <p class="hero__copy">Stories to get lost in. Ideas that follow you home. A shelf of good company for wherever the day takes you.</p>
+                <a class="btn" href="/products">Browse the shelves <span aria-hidden="true">↗</span></a>
             </div>
-        <% } else { %>
-            <h1>No Products Found!</h1>
-        <% } %>
+            <aside class="hero__aside" aria-label="Books for curious readers">
+                <div class="hero__book" aria-hidden="true">
+                    <span>Keep<br>turning<br>pages.</span>
+                    <small>Selected by Margin</small>
+                </div>
+                <p class="hero__caption">For the curious,<br>the restless & the rereaders.</p>
+            </aside>
+        </section>
+
+        <section aria-labelledby="shelf-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">From our shelves</p>
+                    <h2 id="shelf-title">A good place to begin</h2>
+                    <p>Take a look around. Your next favorite might be here.</p>
+                </div>
+                <span class="section-index">The collection&nbsp; / &nbsp;01</span>
+            </div>
+            <% if (prods.length > 0) { %>
+                <div class="grid">
+                    <% for (let product of prods) { %>
+                        <article class="card product-item">
+                            <a class="card__image" href="/products/<%= product._id %>" aria-label="View <%= product.title %>">
+                                <img src="<%= product.imageUrl %>" alt="Cover of <%= product.title %>">
+                            </a>
+                            <header class="card__header"><h3 class="product__title"><%= product.title %></h3></header>
+                            <div class="card__content">
+                                <p class="product__price">$<%= product.price %></p>
+                                <p class="product__description"><%= product.description %></p>
+                            </div>
+                            <div class="card__actions">
+                                <a href="/products/<%= product._id %>" class="btn btn--secondary">Read more</a>
+                                <%- include('../includes/add-to-cart.ejs', { product: product }) %>
+                            </div>
+                        </article>
+                    <% } %>
+                </div>
+            <% } else { %>
+                <div class="empty-state">
+                    <h2>The shelves are waiting.</h2>
+                    <p>There are no books here yet. Check back soon.</p>
+                    <a href="/admin/add-product" class="btn">Add a book</a>
+                </div>
+            <% } %>
+        </section>
     </main>
-<%- include('../includes/end.ejs') %>
+    <%- include('../includes/end.ejs') %>

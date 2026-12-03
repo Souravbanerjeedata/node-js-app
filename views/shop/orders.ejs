@@ -1,24 +1,33 @@
 <%- include('../includes/head.ejs') %>
-    </head>
-
-    <body>
-        <%- include('../includes/navigation.ejs') %>
-        <main>
-            <% if (orders.length <= 0) { %>
-                <h1>Nothing there!</h1>
-            <% } else { %>
-                <ul>
-                    <% orders.forEach(order => { %>
-                        <li>
-                            <h1># <%= order._id %></h1>
-                            <ul>
-                                <% order.items.forEach(product => { %>
-                                    <li><%= product.title %> (<%= product.quantity %>)</li>
-                                <% }); %>
-                            </ul>
-                        </li>
-                    <% }); %>
-                </ul>
-            <% } %>
-        </main>
-        <%- include('../includes/end.ejs') %>
+<link rel="stylesheet" href="/css/orders.css">
+</head>
+<body>
+    <%- include('../includes/navigation.ejs') %>
+    <main>
+        <header class="page-intro">
+            <p class="eyebrow">Your reading history</p>
+            <h1 class="page-title">Orders</h1>
+            <p class="page-description">A list of the stories you’ve brought home.</p>
+        </header>
+        <% if (orders.length <= 0) { %>
+            <div class="empty-state">
+                <h2>No chapters here yet.</h2>
+                <p>Your past orders will find a home on this page.</p>
+                <a class="btn" href="/products">Browse the shelves</a>
+            </div>
+        <% } else { %>
+            <ul class="orders">
+                <% orders.forEach(order => { %>
+                    <li class="orders__item">
+                        <h2>Order <span>#<%= order._id %></span></h2>
+                        <ul class="orders__products">
+                            <% order.items.forEach(product => { %>
+                                <li class="orders__products-item"><%= product.title %> <span>× <%= product.quantity %></span></li>
+                            <% }); %>
+                        </ul>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } %>
+    </main>
+    <%- include('../includes/end.ejs') %>

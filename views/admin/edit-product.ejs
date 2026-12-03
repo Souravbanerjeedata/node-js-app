@@ -1,34 +1,40 @@
 <%- include('../includes/head.ejs') %>
-    <link rel="stylesheet" href="/css/forms.css">
-    <link rel="stylesheet" href="/css/product.css">
+<link rel="stylesheet" href="/css/forms.css">
+<link rel="stylesheet" href="/css/product.css">
 </head>
-
 <body>
-   <%- include('../includes/navigation.ejs') %>
-
+    <%- include('../includes/navigation.ejs') %>
     <main>
+        <header class="page-intro page-intro--compact">
+            <p class="eyebrow">Bookseller’s desk</p>
+            <h1 class="page-title"><% if (editing) { %>Edit this listing<% } else { %>Add a book<% } %></h1>
+            <p class="page-description"><% if (editing) { %>Update the information readers see on the shelf.<% } else { %>Put a new title on the shelf. Add its cover, price, and a short description.<% } %></p>
+        </header>
         <form class="product-form" action="/admin/<% if (editing) { %>edit-product<% } else { %>add-product<% } %>" method="POST">
             <div class="form-control">
-                <label for="title">Title</label>
-                <input type="text" name="title" id="title" value="<% if (editing) { %><%= product.title %><% } %>">
+                <label for="title">Book title</label>
+                <input type="text" name="title" id="title" placeholder="e.g. The Great Gatsby" value="<% if (editing) { %><%= product.title %><% } %>">
             </div>
             <div class="form-control">
-                <label for="imageUrl">Image URL</label>
-                <input type="text" name="imageUrl" id="imageUrl" value="<% if (editing) { %><%= product.imageUrl %><% } %>">
+                <label for="imageUrl">Cover image URL</label>
+                <input type="text" name="imageUrl" id="imageUrl" placeholder="https://example.com/cover.jpg" value="<% if (editing) { %><%= product.imageUrl %><% } %>">
+                <small class="form-hint">A portrait cover image works best; the full cover will remain visible.</small>
             </div>
             <div class="form-control">
                 <label for="price">Price</label>
-                <input type="number" name="price" id="price" step="0.01" value="<% if (editing) { %><%= product.price %><% } %>">
+                <div class="input-prefix"><span aria-hidden="true">$</span><input type="number" name="price" id="price" step="0.01" placeholder="0.00" value="<% if (editing) { %><%= product.price %><% } %>"></div>
             </div>
             <div class="form-control">
-                <label for="description">Description</label>
-                <textarea name="description" id="description" rows="5"><% if (editing) { %><%= product.description %><% } %></textarea>
+                <label for="description">About this book</label>
+                <textarea name="description" id="description" rows="5" placeholder="A short note for a curious reader"><% if (editing) { %><%= product.description %><% } %></textarea>
             </div>
             <% if (editing) { %>
                 <input type="hidden" value="<%= product._id %>" name="productId">
             <% } %>
-
-            <button class="btn" type="submit"><% if (editing) { %>Update Product<% } else { %>Add Product<% } %></button>
+            <div class="form-actions">
+                <a class="btn btn--secondary" href="/admin/products">Cancel</a>
+                <button class="btn" type="submit"><% if (editing) { %>Save listing<% } else { %>Add to shelf<% } %></button>
+            </div>
         </form>
     </main>
-<%- include('../includes/end.ejs') %>
+    <%- include('../includes/end.ejs') %>

@@ -1,53 +1,32 @@
-<div class="backdrop"></div>
 <header class="main-header">
-    <button id="side-menu-toggle">Menu</button>
-    <nav class="main-header__nav">
+    <a class="brand" href="/" aria-label="Margin bookshop home">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span>MARGIN</span>
+    </a>
+    <button id="side-menu-toggle" type="button" aria-label="Open navigation menu">Menu <span aria-hidden="true">☰</span></button>
+    <nav class="main-header__nav" aria-label="Primary navigation">
         <ul class="main-header__item-list">
-            <li class="main-header__item">
-                <a class="<%= path === '/' ? 'active' : '' %>" href="/">Shop</a>
-            </li>
-            <li class="main-header__item">
-                <a class="<%= path === '/products' ? 'active' : '' %>" href="/products">Products</a>
-            </li>
-            <li class="main-header__item">
-                <a class="<%= path === '/cart' ? 'active' : '' %>" href="/cart">Cart</a>
-            </li>
-            <li class="main-header__item">
-                <a class="<%= path === '/orders' ? 'active' : '' %>" href="/orders">Orders</a>
-            </li>
-            <li class="main-header__item">
-                <a class="<%= path === '/admin/add-product' ? 'active' : '' %>" href="/admin/add-product">Add Product
-                </a>
-            </li>
-            <li class="main-header__item">
-                <a class="<%= path === '/admin/products' ? 'active' : '' %>" href="/admin/products">Admin Products
-                </a>
-            </li>
+            <li class="main-header__item"><a class="<%= path === '/' ? 'active' : '' %>" href="/">Shop</a></li>
+            <li class="main-header__item"><a class="<%= path === '/products' ? 'active' : '' %>" href="/products">Books</a></li>
+            <li class="main-header__item"><a class="<%= path === '/cart' ? 'active' : '' %>" href="/cart">Bag</a></li>
+            <li class="main-header__item"><a class="<%= path === '/orders' ? 'active' : '' %>" href="/orders">Orders</a></li>
+            <li class="main-header__item nav-admin"><a class="<%= path === '/admin/add-product' ? 'active' : '' %>" href="/admin/add-product">Add book</a></li>
+            <li class="main-header__item nav-admin"><a class="<%= path === '/admin/products' ? 'active' : '' %>" href="/admin/products">Inventory</a></li>
         </ul>
     </nav>
 </header>
-
-<nav class="mobile-nav">
-        <ul class="mobile-nav__item-list">
-                <li class="mobile-nav__item">
-                    <a class="<%= path === '/' ? 'active' : '' %>" href="/">Shop</a>
-                </li>
-                <li class="mobile-nav__item">
-                    <a class="<%= path === '/products' ? 'active' : '' %>" href="/products">Products</a>
-                </li>
-                <li class="mobile-nav__item">
-                    <a class="<%= path === '/cart' ? 'active' : '' %>" href="/cart">Cart</a>
-                </li>
-                <li class="mobile-nav__item">
-                    <a class="<%= path === '/orders' ? 'active' : '' %>" href="/orders">Orders</a>
-                </li>
-                <li class="mobile-nav__item">
-                    <a class="<%= path === '/admin/add-product' ? 'active' : '' %>" href="/admin/add-product">Add Product
-                    </a>
-                </li>
-                <li class="mobile-nav__item">
-                    <a class="<%= path === '/admin/products' ? 'active' : '' %>" href="/admin/products">Admin Products
-                    </a>
-                </li>
-            </ul>
+<div class="backdrop"></div>
+<nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="brand" href="/" aria-label="Margin bookshop home">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span>MARGIN</span>
+    </a>
+    <ul class="mobile-nav__item-list">
+        <li class="mobile-nav__item"><a class="<%= path === '/' ? 'active' : '' %>" href="/">Shop</a></li>
+        <li class="mobile-nav__item"><a class="<%= path === '/products' ? 'active' : '' %>" href="/products">Books</a></li>
+        <li class="mobile-nav__item"><a class="<%= path === '/cart' ? 'active' : '' %>" href="/cart">Bag</a></li>
+        <li class="mobile-nav__item"><a class="<%= path === '/orders' ? 'active' : '' %>" href="/orders">Orders</a></li>
+        <li class="mobile-nav__item"><a class="<%= path === '/admin/add-product' ? 'active' : '' %>" href="/admin/add-product">Add book</a></li>
+        <li class="mobile-nav__item"><a class="<%= path === '/admin/products' ? 'active' : '' %>" href="/admin/products">Inventory</a></li>
+    </ul>
 </nav>

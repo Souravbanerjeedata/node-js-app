@@ -1,32 +1,44 @@
 <%- include('../includes/head.ejs') %>
-    <link rel="stylesheet" href="/css/cart.css">
-    </head>
-
-    <body>
-        <%- include('../includes/navigation.ejs') %>
-        <main>
-            <% if (products.length > 0) { %>
-                <ul class="cart__item-list">
-                    <% products.forEach(p => { %>
-                        <li class="cart__item">
+<link rel="stylesheet" href="/css/cart.css">
+</head>
+<body>
+    <%- include('../includes/navigation.ejs') %>
+    <main class="cart-layout">
+        <header class="page-intro">
+            <p class="eyebrow">Your reading pile</p>
+            <h1 class="page-title">The book bag</h1>
+            <p class="page-description">A few pages away from finding their way to you.</p>
+        </header>
+        <% if (products.length > 0) { %>
+            <ul class="cart__item-list">
+                <% products.forEach(p => { %>
+                    <li class="cart__item">
+                        <div class="cart__item-info">
+                            <p class="eyebrow">From the shelves</p>
                             <h1><%= p.title %></h1>
-                            <h2>Quantity: <%= p.quantity %></h2>
-                            <form action="/cart-delete-item" method="POST">
-                                <input type="hidden" value="<%= p._id %>" name="productId">
-                                <button class="btn danger" type="submit">Delete</button>
-                            </form>
-                        </li>
-                    <% }) %>
-                </ul>
-                <hr>
-                <div class="centered">
-                    <form action="/create-order" method="POST">
-                        <button type="submit" class="btn">Order Now!</button>
-                    </form>
-                </div>
-                
-            <% } else { %>
-                <h1>No Products in Cart!</h1>
-            <% } %>
-        </main>
-        <%- include('../includes/end.ejs') %>
+                        </div>
+                        <p class="cart__quantity"><span>Copies</span><strong><%= p.quantity %></strong></p>
+                        <form action="/cart-delete-item" method="POST">
+                            <input type="hidden" value="<%= p._id %>" name="productId">
+                            <button class="btn btn--secondary danger" type="submit">Remove</button>
+                        </form>
+                    </li>
+                <% }) %>
+            </ul>
+            <div class="cart-actions">
+                <a class="btn btn--secondary" href="/products">Keep browsing</a>
+                <form action="/create-order" method="POST">
+                    <button type="submit" class="btn">Continue to checkout <span aria-hidden="true">↗</span></button>
+                </form>
+            </div>
+            <p class="cart-note">Good books are better shared. Yours are saved here while you browse.</p>
+        <% } else { %>
+            <div class="empty-state">
+                <p class="eyebrow">A blank page</p>
+                <h2>Your book bag is empty.</h2>
+                <p>Every good reading list starts somewhere. Find a story that speaks to you.</p>
+                <a class="btn" href="/products">Browse the shelves</a>
+            </div>
+        <% } %>
+    </main>
+    <%- include('../includes/end.ejs') %>
