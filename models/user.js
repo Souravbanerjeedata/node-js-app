@@ -10,7 +10,7 @@ const userSchema = new Schema({
     type: String,
     required: true,
   },
-  user: {
+  cart: {
     items: [
       {
         productId: {
@@ -23,6 +23,30 @@ const userSchema = new Schema({
     ],
   },
 });
+
+userSchema.methods.addToCart = function (product) {
+  const cartItems = this.cart?.items ?? [];
+
+  const cartProductIndex = cartItems.findIndex((cp) => {
+    return cp.productId.toString() === product._id.toString();
+  });
+
+  let newQuantity = 1;
+  const updatedCartItems = [...cartItems];
+
+  if (cartProductIndex >= 0) {
+    newQuantity = cartItems[cartProductIndex].quantity + 1;
+    updatedCartItems[cartProductIndex].quantity = newQuantity;
+  } else {
+    updatedCartItems.push({
+      productId: product._id,
+      quantity: newQuantity,
+    });
+  }
+
+  this.cart = { items: updatedCartItems };
+  return this.save();
+};
 
 module.exports = mongoose.model("User", userSchema);
 
