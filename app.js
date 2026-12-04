@@ -20,7 +20,7 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use((req, res, next) => {
-  User.findById("5bab316ce0a7c75f783cb8a8")
+  User.findById("6b1193e811ef5f193788b640")
     .then((user) => {
       req.user = user;
       next();
@@ -36,7 +36,7 @@ app.use(errorController.get404);
 
 mongoose
   .connect(
-    "mongodb+srv://souravbanerjee907_db_user:m13bDRqIGy8YRYWn@merncluster.dhqynwu.mongodb.net/",
+    "mongodb+srv://souravbanerjee907_db_user:m13bDRqIGy8YRYWn@merncluster.dhqynwu.mongodb.net/shop",
   )
   .then((result) => {
     User.findOne().then((user) => {
