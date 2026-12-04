@@ -1,21 +1,16 @@
 <%- include('../includes/head.ejs') %>
-<link rel="stylesheet" href="/css/product.css">
-</head>
-<body>
-    <%- include('../includes/navigation.ejs') %>
-    <main>
-        <p class="breadcrumb"><a href="/products">Books</a><span aria-hidden="true"> / </span><%= product.title %></p>
-        <section class="product-detail">
-            <div class="product-detail__image">
-                <img src="<%= product.imageUrl %>" alt="Cover of <%= product.title %>">
+    </head>
+
+    <body>
+        <%- include('../includes/navigation.ejs') %>
+        <main class="centered">
+            <h1><%= product.title %></h1>
+            <hr>
+            <div class="image">
+                <img src="<%= product.imageUrl %>" alt="<%= product.title %>">
             </div>
-            <div class="product-detail__content">
-                <p class="eyebrow">On the shelf at Margin</p>
-                <h1 class="product-detail__title"><%= product.title %></h1>
-                <p class="product-detail__price">$<%= product.price %></p>
-                <p class="product-detail__description"><%= product.description %></p>
-                <%- include('../includes/add-to-cart.ejs', { product: product }) %>
-            </div>
-        </section>
-    </main>
-    <%- include('../includes/end.ejs') %>
+            <h2><%= product.price %></h2>
+            <p><%= product.description %></p>
+            <%- include('../includes/add-to-cart.ejs') %>
+        </main>
+        <%- include('../includes/end.ejs') %>

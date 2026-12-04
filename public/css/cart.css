@@ -1,19 +1,25 @@
-.cart-layout { max-width: 960px; margin: 0 auto; }
-.cart__item-list { width: 100%; max-width: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); list-style: none; }
-.cart__item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 26px; align-items: center; padding: 20px 10px; border-bottom: 1px solid var(--rule); }
-.cart__item h1 { margin: 0; color: var(--ink); font: 500 1.5rem/1.15 'Newsreader', Georgia, serif; }
-.cart__item h2 { margin: 0; color: var(--muted); font: 500 .72rem/1.2 'DM Mono', Consolas, monospace; text-transform: uppercase; }
-.cart__item form, .cart-actions form { margin: 0; }
-.cart__item-info .eyebrow { margin: 0 0 5px; font-size: .61rem; }
-.cart__quantity { display: grid; justify-items: center; gap: 3px; margin: 0; color: var(--muted); font: 500 .6rem/1.2 'DM Mono', Consolas, monospace; text-transform: uppercase; }
-.cart__quantity strong { color: var(--ink); font: 500 1.05rem/1.2 'Newsreader', Georgia, serif; }
-.cart-actions { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 24px; }
-.cart-note { margin: 12px 0 0; color: var(--muted); font: 400 .87rem/1.4 'Newsreader', Georgia, serif; text-align: right; }
-@media (max-width: 560px) {
-  .cart__item { grid-template-columns: minmax(0,1fr) auto; gap: 12px; padding: 17px 0; }
-  .cart__item h1 { grid-column: 1 / -1; }
-  .cart__item form { justify-self: end; }
-  .cart-actions { align-items: stretch; flex-direction: column-reverse; }
-  .cart-actions .btn { width: 100%; }
-  .cart-note { text-align: center; }
+.cart__item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  margin: auto;
+  width: 40rem;
+  max-width: 90%;
 }
+
+.cart__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
+  margin-bottom: 1rem;
+}
+
+.cart__item h1,
+.cart__item h2 {
+  margin-right: 1rem;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
