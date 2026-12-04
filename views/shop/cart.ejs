@@ -15,11 +15,11 @@
                     <li class="cart__item">
                         <div class="cart__item-info">
                             <p class="eyebrow">From the shelves</p>
-                            <h1><%= p.title %></h1>
+                            <h1><%= p.productId.title %></h1>
                         </div>
                         <p class="cart__quantity"><span>Copies</span><strong><%= p.quantity %></strong></p>
                         <form action="/cart-delete-item" method="POST">
-                            <input type="hidden" value="<%= p._id %>" name="productId">
+                            <input type="hidden" value="<%= p.productId._id %>" name="productId">
                             <button class="btn btn--secondary danger" type="submit">Remove</button>
                         </form>
                     </li>
