@@ -41,6 +41,13 @@ app.use((req, res, next) => {
 
   User.findById(req.session.userId)
     .then((user) => {
+      if (!user) {
+        return req.session.destroy((err) => {
+          if (err) return next(err);
+          res.redirect("/login");
+        });
+      }
+
       req.user = user;
       next();
     })

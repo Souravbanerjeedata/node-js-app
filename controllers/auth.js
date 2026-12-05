@@ -17,16 +17,19 @@ exports.getSignup = (req, res, next) => {
 };
 
 exports.postLogin = (req, res, next) => {
-  User.findById("5bab316ce0a7c75f783cb8a8")
+  User.findById("6b1193e811ef5f193788b640")
     .then((user) => {
+      if (!user) return res.redirect("/login");
+
       req.session.isLoggedIn = true;
-      req.session.user = user;
+      req.session.userId = user._id.toString();
+
       req.session.save((err) => {
-        console.log(err);
+        if (err) return next(err);
         res.redirect("/");
       });
     })
-    .catch((err) => console.log(err));
+    .catch(next);
 };
 
 exports.postSignup = (req, res, next) => {};
