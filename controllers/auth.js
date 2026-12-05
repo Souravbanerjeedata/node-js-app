@@ -4,27 +4,32 @@ exports.getLogin = (req, res, next) => {
   res.render("auth/login", {
     path: "/login",
     pageTitle: "Login",
-    isAuthenticated: !!req.session.isLoggedIn,
+    isAuthenticated: false,
+  });
+};
+
+exports.getSignup = (req, res, next) => {
+  res.render("auth/signup", {
+    path: "/signup",
+    pageTitle: "Signup",
+    isAuthenticated: false,
   });
 };
 
 exports.postLogin = (req, res, next) => {
-  User.findById("6b1193e811ef5f193788b640")
+  User.findById("5bab316ce0a7c75f783cb8a8")
     .then((user) => {
-      if (!user) {
-        return res.redirect("/login");
-      }
-
       req.session.isLoggedIn = true;
-      req.session.userId = user._id.toString();
-
+      req.session.user = user;
       req.session.save((err) => {
-        if (err) return next(err);
+        console.log(err);
         res.redirect("/");
       });
     })
-    .catch(next);
+    .catch((err) => console.log(err));
 };
+
+exports.postSignup = (req, res, next) => {};
 
 exports.postLogout = (req, res, next) => {
   req.session.destroy((err) => {
