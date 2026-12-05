@@ -18,17 +18,28 @@ exports.getSignup = (req, res, next) => {
 };
 
 exports.postLogin = (req, res, next) => {
-  User.findById("6b1193e811ef5f193788b640")
+  const email = req.body.email;
+  const password = req.body.password;
+  User.findOne({ email: email })
     .then((user) => {
       if (!user) return res.redirect("/login");
-
-      req.session.isLoggedIn = true;
-      req.session.userId = user._id.toString();
-
-      req.session.save((err) => {
-        if (err) return next(err);
-        res.redirect("/");
-      });
+      bcrypt
+        .compare(password, user.password)
+        .then((doMatch) => {
+          if (doMatch) {
+            req.session.isLoggedIn = true;
+            req.session.userId = user._id.toString();
+            return req.session.save((err) => {
+              if (err) return next(err);
+              res.redirect("/");
+            });
+          }
+          res.redirect("/login");
+        })
+        .catch((err) => {
+          console.log(err);
+          res.redirect("login");
+        });
     })
     .catch(next);
 };
