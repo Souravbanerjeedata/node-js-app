@@ -37,12 +37,14 @@ app.use(
 );
 
 app.use((req, res, next) => {
-  User.findById("6b1193e811ef5f193788b640")
+  if (!req.session.userId) return next();
+
+  User.findById(req.session.userId)
     .then((user) => {
       req.user = user;
       next();
     })
-    .catch((err) => console.log(err));
+    .catch(next);
 });
 
 app.use("/admin", adminRoutes);

@@ -1,13 +1,34 @@
+const User = require("../models/user");
+
 exports.getLogin = (req, res, next) => {
-  // const isLoggedIn = req.get("Cookie").split("=")[1] === "true";
   res.render("auth/login", {
     path: "/login",
     pageTitle: "Login",
-    isAuthenticated: false,
+    isAuthenticated: !!req.session.isLoggedIn,
   });
 };
 
 exports.postLogin = (req, res, next) => {
-  req.session.isLoggedIn = true;
-  res.redirect("/");
+  User.findById("6b1193e811ef5f193788b640")
+    .then((user) => {
+      if (!user) {
+        return res.redirect("/login");
+      }
+
+      req.session.isLoggedIn = true;
+      req.session.userId = user._id.toString();
+
+      req.session.save((err) => {
+        if (err) return next(err);
+        res.redirect("/");
+      });
+    })
+    .catch(next);
+};
+
+exports.postLogout = (req, res, next) => {
+  req.session.destroy((err) => {
+    console.log(err);
+    res.redirect("/");
+  });
 };
