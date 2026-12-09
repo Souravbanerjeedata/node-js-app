@@ -38,6 +38,7 @@
     "mongodb": "7.9",
     "mongoose": "^9.13.2",
     "mysql2": "^3.24.6",
+    "nodemailer": "^10.6.5",
     "pug": "^3.0.4",
     "sequelize": "^6.37.8"
   }
