@@ -43,6 +43,11 @@ exports.getSignup = (req, res) => {
     pageTitle: "Signup",
     errorMessage: getFlashMessage(req, "error"),
     successMessage: getFlashMessage(req, "success"),
+    oldInput: {
+      email: "",
+      password: "",
+      confirmPassword: "",
+    },
   });
 };
 
@@ -53,6 +58,17 @@ exports.postLogin = async (req, res, next) => {
       .toLowerCase();
     const password = String(req.body.password || "");
     const user = await User.findOne({ email });
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      console.log(errors.array());
+      return res.status(422).render("auth/login", {
+        path: "/login",
+        pageTitle: "Login",
+        errorMessage: errors.array()[0].msg,
+        successMessage: getFlashMessage(req, "success"),
+      });
+    }
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
       req.flash("error", "Invalid email or password.");
@@ -90,6 +106,11 @@ exports.postSignup = async (req, res, next) => {
         pageTitle: "Signup",
         errorMessage: errors.array()[0].msg,
         successMessage: getFlashMessage(req, "success"),
+        oldInput: {
+          email: email,
+          password: password,
+          confirmPassword: req.body.confirmPassword,
+        },
       });
     }
 
