@@ -106,12 +106,6 @@ exports.postSignup = async (req, res, next) => {
       return res.redirect("/signup");
     }
 
-    const existingUser = await User.findOne({ email });
-    if (existingUser) {
-      req.flash("error", "This email is already registered.");
-      return res.redirect("/signup");
-    }
-
     const user = new User({
       email,
       password: await bcrypt.hash(password, 12),

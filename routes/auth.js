@@ -1,5 +1,6 @@
 const express = require("express");
 const authController = require("../controllers/auth");
+const User = require("../models/user");
 const { check, body } = require("express-validator");
 
 const router = express.Router();
@@ -16,7 +17,18 @@ router.post("/login", authController.postLogin);
 router.post(
   "/signup",
   [
-    check("email").isEmail().withMessage("Please enter a valid email"),
+    check("email")
+      .isEmail()
+      .withMessage("Please enter a valid email")
+      .custom((value, { req }) => {
+        return User.findOne({ email: value }).then((userDoc) => {
+          if (userDoc) {
+            return Promise.reject(
+              "Email exists already! Please pick a different one.",
+            );
+          }
+        });
+      }),
     body(
       "password",
       "Please enter a password with only numbers and texts. It should be at least 8 characters.",
