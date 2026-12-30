@@ -2,6 +2,7 @@ const crypto = require("crypto");
 const bcrypt = require("bcryptjs");
 const nodemailer = require("nodemailer");
 const User = require("../models/user");
+const { validationResult } = require("express-validator");
 
 let transporterPromise;
 
@@ -80,6 +81,17 @@ exports.postSignup = async (req, res, next) => {
       .toLowerCase();
     const password = String(req.body.password || "");
     const confirmPassword = String(req.body.confirmPassword || "");
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      console.log(errors.array());
+      return res.status(422).render("auth/signup", {
+        path: "/signup",
+        pageTitle: "Signup",
+        errorMessage: errors.array(),
+        successMessage: getFlashMessage(req, "success"),
+      });
+    }
 
     if (!email || !password) {
       req.flash("error", "Enter an email address and password.");
