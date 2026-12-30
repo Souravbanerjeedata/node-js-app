@@ -19,10 +19,16 @@ router.post(
     check("email").isEmail().withMessage("Please enter a valid email"),
     body(
       "password",
-      "Please enter a password with only numbers and texts. It should be at least 5 characters.",
+      "Please enter a password with only numbers and texts. It should be at least 8 characters.",
     )
       .isLength({ min: 5 })
       .isAlphanumeric(),
+    body("confirmPassword").custom((value, { req }) => {
+      if (value !== req.body.password) {
+        throw new Error("Passwords have to match!");
+      }
+      return true;
+    }),
   ],
   authController.postSignup,
 );
