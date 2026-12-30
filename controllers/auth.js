@@ -48,6 +48,7 @@ exports.getSignup = (req, res) => {
       password: "",
       confirmPassword: "",
     },
+    validationErrors: [],
   });
 };
 
@@ -111,6 +112,7 @@ exports.postSignup = async (req, res, next) => {
           password: password,
           confirmPassword: req.body.confirmPassword,
         },
+        validationErrors: errors.array(),
       });
     }
 
