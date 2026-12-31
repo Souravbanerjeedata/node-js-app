@@ -68,12 +68,26 @@ exports.postLogin = async (req, res, next) => {
         pageTitle: "Login",
         errorMessage: errors.array()[0].msg,
         successMessage: getFlashMessage(req, "success"),
+        oldInput: {
+          email: email,
+          password: password,
+        },
+        validationErrors: errors.array(),
       });
     }
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
-      req.flash("error", "Invalid email or password.");
-      return res.redirect("/login");
+      return res.status(422).render("auth/login", {
+        path: "/login",
+        pageTitle: "Login",
+        errorMessage: "Invalid email or password.",
+        successMessage: getFlashMessage(req, "success"),
+        oldInput: {
+          email: email,
+          password: password,
+        },
+        validationErrors: [],
+      });
     }
 
     await new Promise((resolve, reject) => {
